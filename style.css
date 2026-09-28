@@ -406,8 +406,8 @@ img {
   white-space: nowrap;
 }
 
-.visitor-stats[hidden] {
-  display: none;
+.counter-value {
+  font-variant-numeric: tabular-nums;
 }
 
 :focus-visible {
