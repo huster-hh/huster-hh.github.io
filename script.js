@@ -26,3 +26,29 @@ const year = document.getElementById("year");
 if (year) {
   year.textContent = new Date().getFullYear();
 }
+
+const visitorStats = document.querySelector(".visitor-stats");
+const pageViewCounter = document.getElementById("busuanzi_value_site_pv");
+const visitorCounter = document.getElementById("busuanzi_value_site_uv");
+
+function hasCounterValue(element) {
+  return element && /^\d[\d,]*$/.test(element.textContent.trim());
+}
+
+function updateVisitorStats() {
+  if (!visitorStats || !pageViewCounter || !visitorCounter) {
+    return;
+  }
+
+  visitorStats.hidden = !(hasCounterValue(pageViewCounter) && hasCounterValue(visitorCounter));
+}
+
+if (visitorStats && pageViewCounter && visitorCounter) {
+  updateVisitorStats();
+
+  const counterObserver = new MutationObserver(updateVisitorStats);
+  const observerOptions = { childList: true, characterData: true, subtree: true };
+
+  counterObserver.observe(pageViewCounter, observerOptions);
+  counterObserver.observe(visitorCounter, observerOptions);
+}

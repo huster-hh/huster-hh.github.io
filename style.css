@@ -406,6 +406,10 @@ img {
   white-space: nowrap;
 }
 
+.visitor-stats[hidden] {
+  display: none;
+}
+
 :focus-visible {
   outline: 3px solid rgba(165, 18, 42, 0.24);
   outline-offset: 3px;
